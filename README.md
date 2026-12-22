@@ -1,6 +1,6 @@
 # 哔哩哔哩登录用 GitHub Pages和Cloudflare Worker部署调用二维码（二选一）
 
-##部署步骤 GitHub Pages 仓库
+## 部署步骤 GitHub Pages 仓库
 
 1.上传子目录，在你的 GitHub Pages 仓库对应分支（如 main 或 gh-pages，按你仓库实际配置的 Pages 来源分支）下新建 bili-qr/ 目录。
 2.上传 qr.html（以及若你想走远程模块，也可一并放 Bilibili-Checkin.js / Bilibili-Checkin.sgmodule）。
@@ -8,7 +8,7 @@
 4.改脚本里的跳转地址打开 Bilibili-Checkin-Pages.js，把 QR_PAGE_BASE 改成你真实的 https://<你的Pages域名>/bili-qr/qr.html。
 
 
-##部署步骤 Cloudflare Workers
+## 部署步骤 Cloudflare Workers
 
 1.登录 Cloudflare Dashboard → Compute & AI / Workers & Pages → Create → Create Worker。
 2.随便起个名字（例如 bili-qr），点 Deploy 生成初始 Worker 域名（形如 https://bili-qr.<你的子域名>.workers.dev）。
