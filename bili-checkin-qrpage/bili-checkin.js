@@ -87,7 +87,7 @@ var BILI_APP = (function () {
     seen: 'bili_seen_v1',
     hist: 'bili_hist_v1'
   };
-  var QR_PAGE_BASE = 'https://raw.githubusercontent.com/BOBOLAOSHIV587/zTest/refs/heads/main/bili-checkin-qrpage/qr.html'; // 请替换为你的 qr.html 托管地址
+  var QR_PAGE_BASE = 'https://bobolaoshiv587.github.io/Module-Hub/bili-qr/qr.html'; // 改成你 GitHub Pages 仓库下的子目录路径
   var QR_TTL = 120;      // 本地缓存二维码的有效秒数（官方约 180 秒）
   var RETIP_INTERVAL = 20;
   var HOT_TIMEOUT = 6;
@@ -704,10 +704,9 @@ var BILI_APP = (function () {
     notify(
       'B站扫码登录',
       '点此打开网页看码（可截图/存相册）',
-      '约 3 分钟内有效；若通知未出图，点通知进 Safari 保存二维码后回 B站 扫相册。',
+      '约 3 分钟内有效；点通知进 Safari 长按存图或截图，再回 B站 扫相册。',
       {
-        url: pageUrl,
-        'media-url': 'data:image/png;base64,' + st.png
+        url: pageUrl
       }
     );
     markTip();
