@@ -8,7 +8,7 @@
 
 [Script]
 bili-open = type=rule,engine=jsc,script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/zTest/refs/heads/main/bili-checkin-qrpage/bili-checkin.js,script-update-interval=86400,timeout=10,argument="trigger|{{{开启自动签到}}}|{{{自动分享视频}}}|{{{自动投币数量}}}|{{{签到执行时间}}}|{{{开启失败通知}}}|{{{自动弹出二维码}}}|{{{手动填写Cookie}}}"
-B站自动签到 = type=cron,cronexp="{{{签到执行时间}}}",wake-system=true,script-path=bili-checkin.js,script-update-interval=86400,timeout=120,argument="auto|{{{开启自动签到}}}|{{{自动分享视频}}}|{{{自动投币数量}}}|{{{签到执行时间}}}|{{{开启失败通知}}}|{{{自动弹出二维码}}}|{{{手动填写Cookie}}}"
+B站自动签到 = type=cron,cronexp="{{{签到执行时间}}}",wake-system=true,script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/zTest/refs/heads/main/bili-checkin-qrpage/bili-checkin.js,script-update-interval=86400,timeout=120,argument="auto|{{{开启自动签到}}}|{{{自动分享视频}}}|{{{自动投币数量}}}|{{{签到执行时间}}}|{{{开启失败通知}}}|{{{自动弹出二维码}}}|{{{手动填写Cookie}}}"
 B站立即签到 = type=generic,script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/zTest/refs/heads/main/bili-checkin-qrpage/bili-checkin.js,script-update-interval=86400,timeout=120,argument="manual|{{{开启自动签到}}}|{{{自动分享视频}}}|{{{自动投币数量}}}|{{{签到执行时间}}}|{{{开启失败通知}}}|{{{自动弹出二维码}}}|{{{手动填写Cookie}}}"
 B站扫码登录 = type=generic,script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/zTest/refs/heads/main/bili-checkin-qrpage/bili-checkin.js,script-update-interval=86400,timeout=30,argument="scan|{{{开启自动签到}}}|{{{自动分享视频}}}|{{{自动投币数量}}}|{{{签到执行时间}}}|{{{开启失败通知}}}|{{{自动弹出二维码}}}|{{{手动填写Cookie}}}"
 B站签到状态 = type=generic,script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/zTest/refs/heads/main/bili-checkin-qrpage/bili-checkin.js,script-update-interval=86400,timeout=30,argument="status|{{{开启自动签到}}}|{{{自动分享视频}}}|{{{自动投币数量}}}|{{{签到执行时间}}}|{{{开启失败通知}}}|{{{自动弹出二维码}}}|{{{手动填写Cookie}}}"
