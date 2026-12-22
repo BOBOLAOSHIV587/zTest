@@ -153,7 +153,8 @@ var BILI_APP = (function () {
       time: esc(p[4]),
       notifyFail: esc(p[5]) !== 'false',
       autoQr: autoQr,
-      cookie: cookieRaw
+      cookie: cookieRaw,
+      forceQr: esc(p[8]) === 'true' || esc(p[8]) === '1'
     };
   }
   function trigger() {
@@ -828,7 +829,7 @@ var BILI_APP = (function () {
     if (!c.autoQr) return ruleDone();
     /* 优化1：已有有效登录态（且未被标记为失效）时，不再弹码打扰；如填了手动 Cookie 也直接跳过 */
     var saved = loadCk();
-    if (c.cookie || (saved && saved.cookie && !saved.invalid)) {
+    if (!c.forceQr && (c.cookie || (saved && saved.cookie && !saved.invalid))) {
       return ruleDone();
     }
     var st = qrState();
@@ -854,6 +855,15 @@ var BILI_APP = (function () {
     log('[bili] mode=' + c.mode + ' trigger=' + trigger() + ' auto=' + c.auto +
         ' share=' + c.share + ' coin=' + c.coin);
     try {
+      if (c.mode === 'clear_ck' || c.mode === 'logout' || c.mode === 'reset_ck') {
+        sset(K.ck, '');
+        qrClear();
+        notify('B站扫码登录', '已清除登录态', '已清空本地保存的 Cookie 与二维码缓存，下次打开 B站 将重新弹码。');
+        return finish();
+      }
+      if (c.mode === 'test_qr') {
+        return manualScan(c);
+      }
       if (c.mode === 'trigger') return triggerFlow(c);
       if (c.mode === 'scan') return manualScan(c);
       if (c.mode === 'status') return manualStatus(c);
@@ -888,4 +898,18 @@ var BILI_APP = (function () {
   };
 })();
 
-BILI_APP.main();
+if (typeof $trigger !== 'string' || $trigger !== 'editor') { BILI_APP.main(); }
+
+/* === 临时测试版：在 Surge 脚本编辑器直接运行即可发一条带 media-url 的二维码通知 ===
+ * 如需顺便清除已保存登录态，把下面 CLEAR_CK_ON_TEST 改成 true；测完请换回正式版 bili-checkin-v3.js
+ */
+(function () {
+  var CLEAR_CK_ON_TEST = false;
+  if (CLEAR_CK_ON_TEST) {
+    try { $persistentStore.write('', 'bili_ck_v1'); } catch (e) {}
+    try { $persistentStore.write('{}', 'bili_qr_v1'); } catch (e) {}
+  }
+  if (typeof $trigger === 'string' && $trigger === 'editor') {
+    BILI_APP._test.manualScan(BILI_APP._test.conf());
+  }
+})();
