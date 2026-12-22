@@ -605,7 +605,11 @@ var BILI_APP = (function () {
       } else if (err === 'AUTH') {
         ctx.result = 'auth_failed';
         ctx.lines.push('登录态不可用：' + ctx.authErr);
-        ctx.lines.push('请点按「B站扫码登录」面板重新扫码。');
+        ctx.lines.push('请打开哔哩哔哩 App 或点按「B站扫码登录」面板重新扫码。');
+        if (ctx.src === '扫码登录') {
+          var ckObj = loadCk();
+          if (ckObj) { ckObj.invalid = true; ckObj.err = ctx.authErr; jset(K.ck, ckObj); }
+        }
       } else if (err) {
         ctx.result = 'error';
         ctx.lines.push('执行中断：' + err);
@@ -657,6 +661,12 @@ var BILI_APP = (function () {
 
   function autoFlow(c, manual) {
     var h = histLoad();
+    var hasArg = (typeof $argument === 'string' && $argument.length > 0);
+    /* 在 Surge 脚本编辑器里点运行/模拟 cron 时往往没有 $argument，此时视为手动调试，强制执行并弹通知 */
+    if (!hasArg) {
+      manual = true;
+      log('[bili] 检测到未传入 $argument（脚本编辑器模拟运行），强制执行签到并发送通知');
+    }
     if (!manual && c.auto === false) {
       log('[bili] 自动签到已关闭，跳过');
       return finish();
@@ -809,6 +819,11 @@ var BILI_APP = (function () {
     if (busy()) return ruleDone();
     markSeen('seen');
     if (!c.autoQr) return ruleDone();
+    /* 优化1：已有有效登录态（且未被标记为失效）时，不再弹码打扰；如填了手动 Cookie 也直接跳过 */
+    var saved = loadCk();
+    if (c.cookie || (saved && saved.cookie && !saved.invalid)) {
+      return ruleDone();
+    }
     var st = qrState();
     var fresh = st && st.key && st.png && (t - num(st.ts, 0)) < QR_TTL;
     if (fresh) {
