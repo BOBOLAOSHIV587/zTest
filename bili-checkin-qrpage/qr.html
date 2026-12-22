@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>B站扫码登录</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; padding: 24px; text-align: center; background: #f6f7f9; color: #222; }
+    .card { max-width: 360px; margin: 0 auto; background: #fff; border-radius: 16px; padding: 20px; box-shadow: 0 6px 24px rgba(0,0,0,.06); }
+    .tip { font-size: 14px; color: #555; line-height: 1.6; margin-top: 12px; }
+    .raw { margin-top: 14px; font-size: 12px; color: #777; word-break: break-all; background: #f2f3f5; padding: 10px; border-radius: 8px; text-align: left; }
+    #qr-box { margin: 16px auto 0; min-height: 220px; display: flex; align-items: center; justify-content: center; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>B站扫码登录</h2>
+    <div id="qr-box">正在解析链接…</div>
+    <p class="tip">长按二维码保存到相册（或直接截图），然后切回 <b>哔哩哔哩 App</b> 点左上角/扫一扫选择相册图片确认。</p>
+    <div class="raw" id="raw"></div>
+  </div>
+  <script>
+    (function () {
+      var params = new URLSearchParams(location.search);
+      var data = params.get('data') || '';
+      var ts = Number(params.get('ts') || 0);
+      var box = document.getElementById('qr-box');
+      var raw = document.getElementById('raw');
+
+      if (!data) {
+        box.textContent = '缺少 data 参数';
+        return;
+      }
+      raw.textContent = '登录链接：' + data + (ts ? '\n生成时间戳：' + ts : '');
+
+      var img = document.createElement('img');
+      img.alt = '登录二维码';
+      img.style.width = '240px';
+      img.style.height = '240px';
+      img.src = 'https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=' + encodeURIComponent(data);
+      img.onerror = function () {
+        box.textContent = '二维码图片加载失败，请复制下方链接或改用本地画码。';
+      };
+      box.innerHTML = '';
+      box.appendChild(img);
+    })();
+  </script>
+</body>
+</html>
