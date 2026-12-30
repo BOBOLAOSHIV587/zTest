@@ -1,0 +1,16 @@
+{
+  "title": "BOBOLAOSHIV587's Widgets",
+  "description": "自定义弹幕模块合集",
+  "icon": "https://raw.githubusercontent.com/BOBOLAOSHIV587/zTest/main/icon.png",
+  "widgets": [
+    {
+      "id": "custom.danmaku.widget",
+      "title": "自定义弹幕模组",
+      "description": "弹幕模块测试脚本",
+      "requiredVersion": "0.0.1",
+      "version": "1.0.0",
+      "author": "BOBOLAOSHIV587",
+      "url": "https://raw.githubusercontent.com/BOBOLAOSHIV587/zTest/refs/heads/main/forwarder.js"
+    }
+  ]
+}
