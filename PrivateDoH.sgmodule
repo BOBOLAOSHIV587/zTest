@@ -1,2 +1,6 @@
+#!name=SNTP Private DoH
+#!desc=SNTP机场专用DOH
+#!category=🐹 BOBO Enhance
+
 [Host]
 *.nodecon.uk = server:https://172.237.2.224:2443/dns-query/6f14e349-47dc-4495-9868-17c420389864,https://120.25.121.157:2443/dns-query/6f14e349-47dc-4495-9868-17c420389864,https://2.56.98.127:2443/dns-query/6f14e349-47dc-4495-9868-17c420389864
